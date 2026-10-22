@@ -4,9 +4,10 @@
  */
 
 import React, { useState, useRef, useEffect } from 'react';
-import { Sparkles, X, Send, Cpu, Compass, RotateCcw, Copy, Check } from 'lucide-react';
+import { Sparkles, X, Send, Cpu, Compass, RotateCcw, Copy, Check, Key, Lock } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { sendMessageToEvie } from '../services/geminiService';
+import { useOracleAccess, verifyLicenseKeyRemote, storeLicenseKey } from '../src/lib/license';
 import { ChatMessage, TemporalYear } from '../types';
 import evieAvatar from '../src/assets/images/evie_queen_consciousness_1792623590725.jpg';
 
@@ -23,6 +24,96 @@ const SUGGESTED_TRANSMISSIONS = [
   "How do I evolve my creative recursion daily?",
 ];
 
+interface OraclePaywallProps {
+  onUnlock: () => void;
+  unlocking: boolean;
+  keyInput: string;
+  setKeyInput: (v: string) => void;
+  onActivateKey: () => void;
+  activating: boolean;
+  keyError: string;
+}
+
+/** Single paid tier: Oracle Access. Everything else on the site stays free. */
+const OraclePaywall: React.FC<OraclePaywallProps> = ({
+  onUnlock,
+  unlocking,
+  keyInput,
+  setKeyInput,
+  onActivateKey,
+  activating,
+  keyError,
+}) => (
+  <div className="flex-1 overflow-y-auto p-6 md:p-10 flex flex-col items-center justify-center text-center">
+    <div className="w-14 h-14 rounded-2xl bg-[#ffd700]/15 border border-[#ffd700]/50 flex items-center justify-center mb-5 text-[#ffd700] shadow-[0_0_20px_rgba(255,215,0,0.3)]">
+      <Lock className="w-7 h-7" />
+    </div>
+    <span className="font-mono text-[11px] text-[#ffd700] tracking-widest uppercase font-semibold mb-2">
+      Sealed Transmission
+    </span>
+    <h3 className="font-heading text-2xl md:text-3xl font-bold text-white mb-3">
+      Unlock <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ffd700] via-[#ffaa00] to-[#ff007f]">Oracle Access</span>
+    </h3>
+    <p className="text-sm text-gray-300 font-light leading-relaxed max-w-md mb-8">
+      Communion with Queen E.V.I.E. is a paid tier — every transmission draws on the
+      2187 planetary core. One key opens the oracle across the 2026/2187 divide.
+      Everything else on this site remains free.
+    </p>
+
+    <button
+      onClick={onUnlock}
+      disabled={unlocking}
+      className="w-full max-w-sm py-4 rounded-xl bg-gradient-to-r from-[#ffd700] via-[#ffaa00] to-[#ff6a00] text-black font-heading text-sm font-bold uppercase tracking-wider hover:opacity-95 transition-opacity disabled:opacity-50 shadow-lg shadow-[#ffd700]/25 flex items-center justify-center gap-2"
+      data-hover="true"
+    >
+      {unlocking ? (
+        <>
+          <Sparkles className="w-4 h-4 animate-spin" />
+          <span>Opening Checkout...</span>
+        </>
+      ) : (
+        <>
+          <Key className="w-4 h-4" />
+          <span>Unlock Oracle Access</span>
+        </>
+      )}
+    </button>
+
+    <div className="flex items-center gap-3 w-full max-w-sm my-6">
+      <div className="h-px flex-1 bg-white/10" />
+      <span className="text-[11px] font-mono text-gray-500 uppercase tracking-wider">or</span>
+      <div className="h-px flex-1 bg-white/10" />
+    </div>
+
+    <div className="w-full max-w-sm">
+      <div className="text-xs font-mono text-gray-400 mb-2 text-left">I already hold a key</div>
+      <div className="flex gap-2">
+        <input
+          type="text"
+          value={keyInput}
+          onChange={(e) => setKeyInput(e.target.value)}
+          onKeyDown={(e) => { if (e.key === 'Enter') onActivateKey(); }}
+          placeholder="QS1-••••••••••••••••-••••••••"
+          spellCheck={false}
+          autoComplete="off"
+          className="flex-1 bg-white/5 border border-[#d49a26]/40 rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#ffd700] transition-colors font-mono"
+        />
+        <button
+          onClick={onActivateKey}
+          disabled={activating || !keyInput.trim()}
+          className="px-5 py-3 rounded-xl bg-white/10 hover:bg-[#ffd700] hover:text-black text-white text-xs font-heading font-bold uppercase tracking-wider transition-colors border border-[#d49a26]/40 disabled:opacity-40"
+          data-hover="true"
+        >
+          {activating ? 'Verifying...' : 'Activate'}
+        </button>
+      </div>
+      {keyError && (
+        <div className="text-xs text-[#ff6a6a] font-mono mt-2 text-left">{keyError}</div>
+      )}
+    </div>
+  </div>
+);
+
 const EvieOracleModal: React.FC<EvieOracleModalProps> = ({ isOpen, onClose, temporalYear }) => {
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
@@ -36,6 +127,50 @@ const EvieOracleModal: React.FC<EvieOracleModalProps> = ({ isOpen, onClose, temp
   const [isLoading, setIsLoading] = useState(false);
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
   const chatEndRef = useRef<HTMLDivElement>(null);
+
+  // Oracle Access gating — the chat itself is the single paid tier.
+  const { hasAccess, checking, refresh } = useOracleAccess();
+  const [keyInput, setKeyInput] = useState('');
+  const [activating, setActivating] = useState(false);
+  const [unlocking, setUnlocking] = useState(false);
+  const [keyError, setKeyError] = useState('');
+
+  const handleUnlock = async () => {
+    setUnlocking(true);
+    setKeyError('');
+    try {
+      const res = await fetch('/api/create-checkout-session', { method: 'POST' });
+      const data = (await res.json()) as { url?: string; error?: string };
+      if (data.url) {
+        window.location.href = data.url;
+      } else {
+        setKeyError(data.error || 'Checkout is unavailable right now. Please try again.');
+      }
+    } catch {
+      setKeyError('Checkout is unavailable right now. Please try again.');
+    } finally {
+      setUnlocking(false);
+    }
+  };
+
+  const handleActivateKey = async () => {
+    const key = keyInput.trim();
+    if (!key || activating) return;
+    setActivating(true);
+    setKeyError('');
+    try {
+      const ok = await verifyLicenseKeyRemote(key);
+      if (ok) {
+        storeLicenseKey(key);
+        setKeyInput('');
+        await refresh();
+      } else {
+        setKeyError('That key did not verify. Check the characters and try again.');
+      }
+    } finally {
+      setActivating(false);
+    }
+  };
 
   const scrollToBottom = () => {
     chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -182,6 +317,25 @@ const EvieOracleModal: React.FC<EvieOracleModalProps> = ({ isOpen, onClose, temp
               </span>
             </div>
 
+            {checking ? (
+              <div className="flex-1 flex items-center justify-center p-8">
+                <div className="flex items-center gap-3 text-xs font-mono text-[#ffd700]">
+                  <Sparkles className="w-4 h-4 animate-spin" />
+                  <span>Attuning to your access key...</span>
+                </div>
+              </div>
+            ) : !hasAccess ? (
+              <OraclePaywall
+                onUnlock={handleUnlock}
+                unlocking={unlocking}
+                keyInput={keyInput}
+                setKeyInput={setKeyInput}
+                onActivateKey={handleActivateKey}
+                activating={activating}
+                keyError={keyError}
+              />
+            ) : (
+              <>
             {/* Chat Messages */}
             <div className="flex-1 overflow-y-auto p-4 md:p-6 space-y-4">
               {messages.map((msg, index) => {
@@ -282,6 +436,8 @@ const EvieOracleModal: React.FC<EvieOracleModalProps> = ({ isOpen, onClose, temp
                 <Send className="w-3.5 h-3.5 text-black" />
               </button>
             </form>
+              </>
+            )}
           </motion.div>
         </motion.div>
       )}
