@@ -12,8 +12,8 @@
 
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { GoogleGenAI } from "@google/genai";
-import { verifyLicenseKey } from "./_lib/license";
-import { buildSystemInstruction, EVIE_MODEL } from "./_lib/evie";
+import { verifyLicenseKey } from "./_lib/license.js";
+import { buildSystemInstruction, EVIE_MODEL } from "./_lib/evie.js";
 import type { TemporalYear } from "../types";
 
 const VALID_YEARS: TemporalYear[] = ["2026", "2187"];
