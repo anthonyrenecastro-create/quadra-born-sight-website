@@ -15,6 +15,8 @@ import SimulationParadoxChamber from './components/SimulationParadoxChamber';
 import SyndicateKeyActivation from './components/SyndicateKeyActivation';
 import EvieOracleModal from './components/EvieOracleModal';
 import AudioFrequencySynthesizer from './components/AudioFrequencySynthesizer';
+import QuadraSeerSpotlight from './components/QuadraSeerSpotlight';
+import SuccessView from './src/pages/Success';
 import { CodexNode, TemporalYear } from './types';
 
 // Bespoke generated imagery
@@ -93,6 +95,13 @@ const App: React.FC = () => {
   const [isEvieOpen, setIsEvieOpen] = useState(false);
   const [warpFlash, setWarpFlash] = useState(false);
 
+  // Post-checkout success route (no router in this app): ?session_id= renders
+  // the key-issuance view instead of the main site.
+  const [checkoutSessionId] = useState<string | null>(() => {
+    if (typeof window === 'undefined') return null;
+    return new URLSearchParams(window.location.search).get('session_id');
+  });
+
   const is2187 = temporalYear === '2187';
 
   const switchTemporalYear = (year: TemporalYear) => {
@@ -127,6 +136,10 @@ const App: React.FC = () => {
     }
     setSelectedCodex(CODEX_NODES[nextIndex]);
   };
+
+  if (checkoutSessionId) {
+    return <SuccessView sessionId={checkoutSessionId} />;
+  }
 
   return (
     <div className={`relative min-h-screen transition-colors duration-700 ${
@@ -555,6 +568,9 @@ const App: React.FC = () => {
       <SyndicateKeyActivation
         onOpenEvie={() => setIsEvieOpen(true)}
       />
+
+      {/* QUADRA SEER SOVEREIGN SPOTLIGHT */}
+      <QuadraSeerSpotlight />
 
       {/* FOOTER */}
       <footer className={`relative z-10 border-t py-16 text-gray-400 transition-colors duration-500 ${
