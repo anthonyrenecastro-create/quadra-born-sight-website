@@ -7,6 +7,7 @@
 
 /**
  * Quadra Seer Sovereign chatbot URL.
- * PLACEHOLDER — the parent agent fills in the real link once Anthony provides it.
+ * Live as of 2026-10-22 (verified HTTP 200). Sales page with $77.99 one-time
+ * Stripe checkout (buy.stripe.com/eVq3cx78s8J18Iucpj18c0t).
  */
-export const QUADRA_SEER_URL = "https://example.com/replace-me";
+export const QUADRA_SEER_URL = "https://quadra-seer-equalibra-sovereign-stu.vercel.app/";
