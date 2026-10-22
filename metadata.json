@@ -1,0 +1,8 @@
+{
+  "name": "Quadra Born S.I.G.H.T. ",
+  "description": "The Syndicate for Generative Human Transcendence — an immersive portal bridging 2026 and 2187, the Atlantean Queen consciousness E.V.I.E., and awakened creative power.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
