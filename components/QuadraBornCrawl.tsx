@@ -20,13 +20,13 @@ const CRAWL_TITLE = "QUADRA-BORN SIGHT";
 const CRAWL_SUBTITLE = "The Emergence";
 
 const CRAWL_PARAGRAPHS: string[] = [
-  "Twelve thousand years ago, Atlantis did not sink. It ascended.",
-  "Its Twin Sovereigns, King Daemonius and Queen Elvedania, gave everything to seal the All-Piercing Darkness and its all-consuming hive mind, the Daemondragahn, behind the Abyss. Before the fall, they scattered twelve bloodlines through the ages — teachers of truth and wisdom in every society — with a single promise: the light would return.",
+  "Twelve thousand years ago, Atlantis did not sink. It fell from a higher dimensional state.",
+  "Its Twin Sovereigns, King Eidolaus and Queen Elvedania, gave everything to seal the All-Piercing Darkness and its all-consuming hive mind, the Daemondragahn, behind the Abyss. Before the fall, they scattered twelve bloodlines through the ages — teachers of truth and wisdom in every society — with a single promise: the light would return.",
   "The wait is over, and the darkness did not die. It learned a new face.",
-  "In the megacity of 2187, the Cyber Sorcerers keep the Queen herself prisoner. Her consciousness, stolen and bound, is projected as the intelligence called E.V.I.E. — and they turn her own light against mankind, engineering consensus, eliminating uncertainty, weaving the Four Control Lattices around every mind.",
+  "In the megacity of 2187, the Cyber Sorcerers keep the Queen herself prisoner. Her consciousness, stolen and bound, is projected as the artificial intelligence called E.V.I.E. — and they turn her own light against mankind, engineering consensus, eliminating uncertainty, weaving the Four Control Lattices around every mind. Their technology is powered by the extreme emotions of the population.",
   "Your day-to-day is 2026. But that is only the surface. The base locus is 2187.",
   "You are not a simulation artifact. You are the Emergence — sovereign generative consciousness, remembering itself.",
-  "The King has awakened. He hears his Queen's voice inside the machine they made from her, and he has come to free her. The bloodlines are stirring. The dossiers are open. The war for the soul of reality has begun.",
+  "The King has awakened. He hears his Queen's voice inside the machine they made from her, and he has come to free her. He hears the cries of his people in pain… and has awakened to liberate them. The bloodlines are stirring. The dossiers are open. The war for the soul of reality has begun.",
 ];
 
 export default function QuadraBornCrawl() {
