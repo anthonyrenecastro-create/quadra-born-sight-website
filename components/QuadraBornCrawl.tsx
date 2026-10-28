@@ -57,7 +57,7 @@ export default function QuadraBornCrawl() {
           position: relative;
           height: 100vh;
           overflow: hidden;
-          background: #000;
+          background: #e60000;
           perspective: 350px;
         }
         .quadra-crawl-stars {
@@ -83,20 +83,20 @@ export default function QuadraBornCrawl() {
           margin-left: calc(min(820px, 92vw) / -2);
           transform-origin: 50% 100%;
           transform: rotateX(58deg);
-          animation: quadra-crawl 100s linear forwards;
+          animation: quadra-crawl 200s linear forwards;
           text-align: justify;
-          color: #ffd700;
+          color: #d8b4fe;
         }
         @keyframes quadra-crawl {
           from { top: 100%; }
-          to { top: -260%; }
+          to { top: -750%; }
         }
         .quadra-crawl-static {
           position: relative;
           max-width: 820px;
           margin: 0 auto;
           padding: 96px 24px 48px;
-          color: #ffd700;
+          color: #d8b4fe;
         }
         .quadra-crawl-skip {
           position: fixed;
@@ -105,10 +105,10 @@ export default function QuadraBornCrawl() {
           transform: translateX(-50%);
           z-index: 50;
           padding: 10px 20px;
-          border: 1px solid #ffd700;
+          border: 1px solid #d8b4fe;
           border-radius: 9999px;
           background: rgba(0, 0, 0, 0.6);
-          color: #ffd700;
+          color: #d8b4fe;
           cursor: pointer;
           font-size: 14px;
         }
@@ -116,7 +116,7 @@ export default function QuadraBornCrawl() {
       <div className="quadra-crawl-stars" aria-hidden="true" />
       {reducedMotion ? (
         <div className="quadra-crawl-static">
-          <h2 className="font-heading metallic-gold-text" style={{ textAlign: "center", fontSize: 28 }}>
+          <h2 className="font-heading" style={{ textAlign: "center", fontSize: 28 }}>
             {CRAWL_TITLE}
           </h2>
           <h3 className="font-heading" style={{ textAlign: "center", fontSize: 18, marginTop: 8 }}>
@@ -131,10 +131,10 @@ export default function QuadraBornCrawl() {
               onClick={() => setDone(true)}
               style={{
                 padding: "10px 24px",
-                border: "1px solid #ffd700",
+                border: "1px solid #d8b4fe",
                 borderRadius: 9999,
                 background: "transparent",
-                color: "#ffd700",
+                color: "#d8b4fe",
                 cursor: "pointer",
               }}
             >
@@ -144,7 +144,7 @@ export default function QuadraBornCrawl() {
         </div>
       ) : (
         <div className="quadra-crawl-scroll" onAnimationEnd={() => setDone(true)}>
-          <h2 className="font-heading metallic-gold-text" style={{ textAlign: "center", fontSize: 80 }}>
+          <h2 className="font-heading" style={{ textAlign: "center", fontSize: 80 }}>
             {CRAWL_TITLE}
           </h2>
           <h3 className="font-heading" style={{ textAlign: "center", fontSize: 44, marginTop: 12 }}>
