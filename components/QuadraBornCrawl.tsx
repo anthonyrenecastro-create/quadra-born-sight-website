@@ -143,14 +143,14 @@ export default function QuadraBornCrawl() {
         </div>
       ) : (
         <div className="quadra-crawl-scroll" onAnimationEnd={() => setDone(true)}>
-          <h2 className="font-heading metallic-gold-text" style={{ textAlign: "center", fontSize: 40 }}>
+          <h2 className="font-heading metallic-gold-text" style={{ textAlign: "center", fontSize: 48 }}>
             {CRAWL_TITLE}
           </h2>
-          <h3 className="font-heading" style={{ textAlign: "center", fontSize: 24, marginTop: 12 }}>
+          <h3 className="font-heading" style={{ textAlign: "center", fontSize: 28, marginTop: 12 }}>
             {CRAWL_SUBTITLE}
           </h3>
           {CRAWL_PARAGRAPHS.map((p, i) => (
-            <p key={i} style={{ marginTop: 28, lineHeight: 1.7, fontSize: 30 }}>{p}</p>
+            <p key={i} style={{ marginTop: 28, lineHeight: 1.7, fontSize: 36 }}>{p}</p>
           ))}
         </div>
       )}
