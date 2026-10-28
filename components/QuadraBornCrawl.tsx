@@ -154,8 +154,8 @@ export default function QuadraBornCrawl() {
           color: #a855f7;
         }
         @keyframes quadra-crawl {
-          from { transform: rotateX(30deg) translateY(0); }
-          to { transform: rotateX(30deg) translateY(calc(-100% - 130vh)); }
+          from { top: 100%; }
+          to { top: -1400%; }
         }
         .quadra-crawl-static {
           position: relative;
