@@ -101,7 +101,7 @@ export default function QuadraBornCrawl() {
         .quadra-crawl-skip {
           position: fixed;
           bottom: 28px;
-          right: 28px;
+          left: 50%; transform: translateX(-50%);
           z-index: 50;
           padding: 10px 20px;
           border: 1px solid #ffd700;
