@@ -16,13 +16,19 @@ import { useEffect, useRef, useState } from "react";
 // anchor), perspective on the stage, larger text, and a fixed skip
 // button that stays reachable.
 //
-// v4 (2026-10-28, size/color/rain): letters much bigger (96px body),
+// v4 (2026-10-28, size/color/rain): letters much bigger (128px body),
 // animated streaming-code rain on canvas replaces the static glyph
 // tile and the white starfield, backdrop a more vibrant dark red
-// with bright-red rain, letters a deeper purple. Scroll travel now
-// uses translateY(calc(-100% - 130vh)) instead of a fixed top % so
-// the taller block fully exits on every viewport height — a fixed
-// percentage could cut the final lines off on shorter screens.
+// with bright-red rain, letters a deeper purple. Scroll travel uses
+// screen-space top travel (100% to -2000%, rescaled from v3's -900%
+// for the taller 128px block). NOTE: v4 first shipped translateY
+// travel, which FAILED live — perspective compresses plane-space
+// travel, so the final line vanished mid-screen. Top % moves in
+// screen space and exits cleanly (verified live, commit 4d3cdda).
+// The -2000% travel finishes the text before the 360s animation
+// ends, leaving a rain-only tail before unmount. (Live file header
+// comment still says translateY until the next edit lands; the
+// keyframes themselves are top-based.)
 
 const CRAWL_TITLE = "QUADRA-BORN SIGHT";
 const CRAWL_SUBTITLE = "The Emergence";
@@ -144,8 +150,8 @@ export default function QuadraBornCrawl() {
           position: absolute;
           top: 100%;
           left: 50%;
-          width: min(1100px, 92vw);
-          margin-left: calc(min(1100px, 92vw) / -2);
+          width: min(1300px, 92vw);
+          margin-left: calc(min(1300px, 92vw) / -2);
           z-index: 1;
           transform-origin: 50% 100%;
           transform: rotateX(30deg);
@@ -155,7 +161,7 @@ export default function QuadraBornCrawl() {
         }
         @keyframes quadra-crawl {
           from { top: 100%; }
-          to { top: -1400%; }
+          to { top: -2000%; }
         }
         .quadra-crawl-static {
           position: relative;
@@ -210,14 +216,14 @@ export default function QuadraBornCrawl() {
         </div>
       ) : (
         <div className="quadra-crawl-scroll" onAnimationEnd={() => setDone(true)}>
-          <h2 className="font-heading" style={{ textAlign: "center", fontSize: 120 }}>
+          <h2 className="font-heading" style={{ textAlign: "center", fontSize: 160 }}>
             {CRAWL_TITLE}
           </h2>
-          <h3 className="font-heading" style={{ textAlign: "center", fontSize: 60, marginTop: 16 }}>
+          <h3 className="font-heading" style={{ textAlign: "center", fontSize: 80, marginTop: 16 }}>
             {CRAWL_SUBTITLE}
           </h3>
           {CRAWL_PARAGRAPHS.map((p, i) => (
-            <p key={i} style={{ marginTop: 32, lineHeight: 1.5, fontSize: 96 }}>{p}</p>
+            <p key={i} style={{ marginTop: 32, lineHeight: 1.5, fontSize: 128 }}>{p}</p>
           ))}
         </div>
       )}
