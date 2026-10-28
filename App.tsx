@@ -16,6 +16,10 @@ import SyndicateKeyActivation from './components/SyndicateKeyActivation';
 import EvieOracleModal from './components/EvieOracleModal';
 import AudioFrequencySynthesizer from './components/AudioFrequencySynthesizer';
 import QuadraSeerSpotlight from './components/QuadraSeerSpotlight';
+import QuadraBornCrawl from './components/QuadraBornCrawl';
+import GatewaysSection from './components/GatewaysSection';
+import BookSection from './components/BookSection';
+import BookReader from './components/BookReader';
 import SuccessView from './src/pages/Success';
 import { CodexNode, TemporalYear } from './types';
 
@@ -101,6 +105,10 @@ const App: React.FC = () => {
     if (typeof window === 'undefined') return null;
     return new URLSearchParams(window.location.search).get('session_id');
   });
+  const [bookSessionId] = useState<string | null>(() => {
+    if (typeof window === 'undefined') return null;
+    return new URLSearchParams(window.location.search).get('book_session_id');
+  });
 
   const is2187 = temporalYear === '2187';
 
@@ -139,6 +147,9 @@ const App: React.FC = () => {
 
   if (checkoutSessionId) {
     return <SuccessView sessionId={checkoutSessionId} />;
+  }
+  if (bookSessionId) {
+    return <BookReader sessionId={bookSessionId} />;
   }
 
   return (
@@ -310,6 +321,7 @@ const App: React.FC = () => {
       </AnimatePresence>
 
       {/* HERO SECTION */}
+      <QuadraBornCrawl />
       <header className="relative min-h-[100svh] flex flex-col items-center justify-center overflow-hidden px-4 pt-28 pb-20">
         <motion.div
           style={{ y, opacity }}
@@ -511,6 +523,8 @@ const App: React.FC = () => {
           </motion.div>
         </div>
       </header>
+      <GatewaysSection />
+      <BookSection />
 
       {/* CODEX / PILLARS SECTION */}
       <section id="codex" className="relative z-10 py-24 md:py-32 px-4 md:px-8">
