@@ -83,7 +83,7 @@ export default function QuadraBornCrawl() {
           margin-left: calc(min(820px, 92vw) / -2);
           transform-origin: 50% 100%;
           transform: rotateX(58deg);
-          animation: quadra-crawl 70s linear forwards;
+          animation: quadra-crawl 100s linear forwards;
           text-align: justify;
           color: #ffd700;
         }
@@ -101,7 +101,8 @@ export default function QuadraBornCrawl() {
         .quadra-crawl-skip {
           position: fixed;
           bottom: 28px;
-          left: 50%; transform: translateX(-50%);
+          left: 50%;
+          transform: translateX(-50%);
           z-index: 50;
           padding: 10px 20px;
           border: 1px solid #ffd700;
@@ -143,14 +144,14 @@ export default function QuadraBornCrawl() {
         </div>
       ) : (
         <div className="quadra-crawl-scroll" onAnimationEnd={() => setDone(true)}>
-          <h2 className="font-heading metallic-gold-text" style={{ textAlign: "center", fontSize: 48 }}>
+          <h2 className="font-heading metallic-gold-text" style={{ textAlign: "center", fontSize: 80 }}>
             {CRAWL_TITLE}
           </h2>
-          <h3 className="font-heading" style={{ textAlign: "center", fontSize: 28, marginTop: 12 }}>
+          <h3 className="font-heading" style={{ textAlign: "center", fontSize: 44, marginTop: 12 }}>
             {CRAWL_SUBTITLE}
           </h3>
           {CRAWL_PARAGRAPHS.map((p, i) => (
-            <p key={i} style={{ marginTop: 28, lineHeight: 1.7, fontSize: 36 }}>{p}</p>
+            <p key={i} style={{ marginTop: 28, lineHeight: 1.7, fontSize: 64 }}>{p}</p>
           ))}
         </div>
       )}
