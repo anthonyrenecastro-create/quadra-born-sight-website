@@ -57,8 +57,8 @@ export default function QuadraBornCrawl() {
           position: relative;
           height: 100vh;
           overflow: hidden;
-          background: #e60000;
-          perspective: 350px;
+          background-color: #160000; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cg font-family='monospace' font-size='20' fill='%234a0000'%3E%3Ctext x='12' y='34'%3E01%3C/text%3E%3Ctext x='120' y='70'%3E{;}%3C/text%3E%3Ctext x='40' y='130'%3Efn()%3C/text%3E%3Ctext x='170' y='160'%3E=%3E%3C/text%3E%3Ctext x='90' y='210'%3E1010%3C/text%3E%3Ctext x='200' y='230'%3E#%3C/text%3E%3C/g%3E%3C/svg%3E");
+          perspective: 600px;
         }
         .quadra-crawl-stars {
           position: absolute;
@@ -82,14 +82,14 @@ export default function QuadraBornCrawl() {
           width: min(820px, 92vw);
           margin-left: calc(min(820px, 92vw) / -2);
           transform-origin: 50% 100%;
-          transform: rotateX(58deg);
-          animation: quadra-crawl 200s linear forwards;
+          transform: rotateX(30deg);
+          animation: quadra-crawl 220s linear forwards;
           text-align: justify;
           color: #d8b4fe;
         }
         @keyframes quadra-crawl {
           from { top: 100%; }
-          to { top: -750%; }
+          to { top: -900%; }
         }
         .quadra-crawl-static {
           position: relative;
