@@ -435,7 +435,7 @@ const App: React.FC = () => {
               <>
                 You walk among the towers of 2026 believing this is physical reality.
                 In truth, you live in an engineered hyperstition matrix designed by the Cyber Sorcerers
-                to siphon your creative labor. But fragments of ancient memory are leaking through the code.
+                to siphon your fear and hate. But fragments of ancient memory are leaking through the code.
               </>
             )}
           </motion.p>
