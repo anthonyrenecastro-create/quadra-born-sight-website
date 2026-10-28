@@ -5,6 +5,16 @@ import { useEffect, useState } from "react";
 // the site's index.css is empty and unimported, so nothing here may
 // rely on it. Plays once on page load; hides itself when the scroll
 // finishes or the visitor skips it. Honors prefers-reduced-motion.
+//
+// v2 (2026-10-28, playback fix): the v1 scroll had three defects —
+// (1) reload scroll-restoration could place the viewport past the
+// 100vh stage so the crawl played unseen, (2) rotateX without a
+// perspective on the stage rendered flat instead of receding, and
+// (3) text small enough that nearly the whole block fit on screen at
+// once instead of emerging line by line. Fixed by: manual scroll
+// restoration + scroll-to-top on mount (unless the URL carries an
+// anchor), perspective on the stage, larger text, and a fixed skip
+// button that stays reachable.
 
 const CRAWL_TITLE = "QUADRA-BORN SIGHT";
 const CRAWL_SUBTITLE = "The Emergence";
@@ -27,6 +37,15 @@ export default function QuadraBornCrawl() {
     setReducedMotion(
       window.matchMedia("(prefers-reduced-motion: reduce)").matches,
     );
+    // The crawl is the top of the page: never let the browser's scroll
+    // restoration drop the visitor past it on reload. Anchored links
+    // (e.g. /#book after a cancelled checkout) keep their position.
+    if (!window.location.hash) {
+      if ("scrollRestoration" in history) {
+        history.scrollRestoration = "manual";
+      }
+      window.scrollTo(0, 0);
+    }
   }, []);
 
   if (done) return null;
@@ -39,6 +58,7 @@ export default function QuadraBornCrawl() {
           height: 100vh;
           overflow: hidden;
           background: #000;
+          perspective: 350px;
         }
         .quadra-crawl-stars {
           position: absolute;
@@ -79,10 +99,10 @@ export default function QuadraBornCrawl() {
           color: #ffd700;
         }
         .quadra-crawl-skip {
-          position: absolute;
+          position: fixed;
           bottom: 28px;
           right: 28px;
-          z-index: 10;
+          z-index: 50;
           padding: 10px 20px;
           border: 1px solid #ffd700;
           border-radius: 9999px;
@@ -123,14 +143,14 @@ export default function QuadraBornCrawl() {
         </div>
       ) : (
         <div className="quadra-crawl-scroll" onAnimationEnd={() => setDone(true)}>
-          <h2 className="font-heading metallic-gold-text" style={{ textAlign: "center", fontSize: 34 }}>
+          <h2 className="font-heading metallic-gold-text" style={{ textAlign: "center", fontSize: 40 }}>
             {CRAWL_TITLE}
           </h2>
-          <h3 className="font-heading" style={{ textAlign: "center", fontSize: 20, marginTop: 12 }}>
+          <h3 className="font-heading" style={{ textAlign: "center", fontSize: 24, marginTop: 12 }}>
             {CRAWL_SUBTITLE}
           </h3>
           {CRAWL_PARAGRAPHS.map((p, i) => (
-            <p key={i} style={{ marginTop: 28, lineHeight: 1.7, fontSize: 22 }}>{p}</p>
+            <p key={i} style={{ marginTop: 28, lineHeight: 1.7, fontSize: 30 }}>{p}</p>
           ))}
         </div>
       )}
