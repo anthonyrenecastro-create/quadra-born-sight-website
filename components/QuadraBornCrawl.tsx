@@ -29,6 +29,16 @@ import { useEffect, useRef, useState } from "react";
 // ends, leaving a rain-only tail before unmount. (Live file header
 // comment still says translateY until the next edit lands; the
 // keyframes themselves are top-based.)
+//
+// v5 (2026-10-29, perspective fix): the user's screenshot proved
+// font growth was being canceled by perspective — a taller block
+// puts the title/early text farther from the tilt pivot, so its
+// perspective scale shrank as the font number grew (measured:
+// text at ~0.11x vs the untilted skip pill). Weakened perspective
+// (600px -> 3000px) and tilt (30deg -> 20deg) so apparent size
+// tracks font size; travel -2000% -> -3000% because the weaker
+// perspective makes the visual block taller. Font unchanged
+// (128/160/80).
 
 const CRAWL_TITLE = "QUADRA-BORN SIGHT";
 const CRAWL_SUBTITLE = "The Emergence";
@@ -144,7 +154,7 @@ export default function QuadraBornCrawl() {
           height: 100vh;
           overflow: hidden;
           background-color: #2b0000;
-          perspective: 600px;
+          perspective: 3000px;
         }
         .quadra-crawl-scroll {
           position: absolute;
@@ -154,14 +164,14 @@ export default function QuadraBornCrawl() {
           margin-left: calc(min(1300px, 92vw) / -2);
           z-index: 1;
           transform-origin: 50% 100%;
-          transform: rotateX(30deg);
+          transform: rotateX(20deg);
           animation: quadra-crawl 360s linear forwards;
           text-align: justify;
           color: #a855f7;
         }
         @keyframes quadra-crawl {
           from { top: 100%; }
-          to { top: -2000%; }
+          to { top: -3000%; }
         }
         .quadra-crawl-static {
           position: relative;
